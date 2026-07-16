@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict'
-import { execFile } from 'node:child_process'
+import { execFile, execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
 import { afterEach, test } from 'vitest'
 
-import { resolveRenamePath, reviewDiff, reviewList, reviewSnapshot } from './git-review-ops'
+import {
+  repoStatus,
+  resolveRenamePath,
+  reviewDiff,
+  reviewList,
+  reviewSnapshot,
+} from './git-review-ops'
 
 const roots: string[] = []
 
@@ -46,6 +52,20 @@ afterEach(() => {
     fs.rmSync(root, { force: true, recursive: true })
   }
 })
+
+function makeRepo() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hermes-desktop-git-status-'))
+
+  roots.push(dir)
+  execFileSync('git', ['init', '-q'], { cwd: dir })
+  execFileSync('git', ['config', 'user.email', 'hermes-test@example.com'], { cwd: dir })
+  execFileSync('git', ['config', 'user.name', 'Hermes Test'], { cwd: dir })
+  fs.writeFileSync(path.join(dir, 'tracked.txt'), 'tracked\n')
+  execFileSync('git', ['add', 'tracked.txt'], { cwd: dir })
+  execFileSync('git', ['commit', '-qm', 'initial'], { cwd: dir })
+
+  return dir
+}
 
 test('resolveRenamePath: plain path is unchanged', () => {
   assert.equal(resolveRenamePath('src/a.ts'), 'src/a.ts')
@@ -109,4 +129,22 @@ test('review snapshots do not execute repository-configured filters', async () =
 
   assert.match((await reviewSnapshot(root, undefined)) ?? '', /^[0-9a-f]{40,64}$/)
   assert.equal(fs.existsSync(marker), false)
+})
+
+test('repoStatus reports an untracked directory without recursively listing its contents', async () => {
+  const dir = makeRepo()
+  const nested = path.join(dir, 'generated', 'deep')
+
+  fs.mkdirSync(nested, { recursive: true })
+  fs.writeFileSync(path.join(nested, 'large-output.txt'), 'generated\n')
+
+  const status = await repoStatus(dir, 'git')
+
+  assert.ok(status)
+  assert.equal(status.untracked, 1)
+  assert.equal(status.changed, 1)
+  assert.deepEqual(
+    status.files.map(file => file.path),
+    ['generated/']
+  )
 })
