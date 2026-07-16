@@ -71,6 +71,9 @@ contextBridge.exposeInMainWorld('hermesDesktop', {
     cancel: requestId => ipcRenderer.send('hermes:texPreview:cancel', requestId)
   },
   selectPaths: options => ipcRenderer.invoke('hermes:selectPaths', options),
+  background: {
+    resolve: request => ipcRenderer.invoke('hermes:background:resolve', request)
+  },
   writeClipboard: text => ipcRenderer.invoke('hermes:writeClipboard', text),
   saveImageFromUrl: url => ipcRenderer.invoke('hermes:saveImageFromUrl', url),
   saveImageBuffer: (data, ext) => ipcRenderer.invoke('hermes:saveImageBuffer', { data, ext }),
