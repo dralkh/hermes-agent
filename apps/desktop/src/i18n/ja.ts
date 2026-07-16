@@ -353,8 +353,12 @@ export const ja = defineLocale({
         restartHint:
           'ペット機能には再起動が必要です。この機能が追加される前に起動したアプリが動作中です。Hermes を終了して再度開き、このページに戻ってください。',
         createTitle: 'ペットを作成',
-        createDesc: '設定済みの画像プロバイダーでカスタムアニメーションペットを生成します。',
+        createDesc:
+          'カスタムアニメーションペットを生成するか、互換性のあるパッケージまたはスプライトシートを読み込みます。',
         generatePet: '生成',
+        importPet: '読み込む',
+        importFailed: 'ペットを読み込めませんでした。',
+        importTooLarge: 'ペットファイルは 32 MB 以下にしてください。',
         scaleTitle: 'サイズ',
         scaleDesc: '浮遊マスコットの大きさを変更します。すべての画面に即時反映されます。',
         roamTitle: '散歩',
@@ -368,6 +372,7 @@ export const ja = defineLocale({
         noMatch: query => `「${query}」に一致するペットがありません。`,
         installedTag: 'インストール済み',
         generatedTag: '生成',
+        importedPetTag: '読み込み済み',
         countCapped: (cap, total) => `${total} 件中 ${cap} 件を表示中——入力して絞り込めます。`,
         count: n => `${n} 件のペット。`,
         uninstall: name => `${name} をアンインストール`,
@@ -1010,6 +1015,7 @@ export const ja = defineLocale({
       turnOn: 'オン',
       installed: 'インストール済み',
       generatedTag: '生成',
+      importedTag: '読み込み済み',
       adoptFailed: 'ペットを採用できませんでした。',
       toggleFailed: 'ペットを切り替えできませんでした。',
       noneAvailable: '利用可能なペットがありません。'

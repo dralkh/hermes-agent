@@ -6,13 +6,7 @@ import path from 'node:path'
 
 import { afterEach, test } from 'vitest'
 
-import {
-  repoStatus,
-  resolveRenamePath,
-  reviewDiff,
-  reviewList,
-  reviewSnapshot,
-} from './git-review-ops'
+import { repoStatus, resolveRenamePath, reviewDiff, reviewList, reviewSnapshot } from './git-review-ops'
 
 const roots: string[] = []
 
