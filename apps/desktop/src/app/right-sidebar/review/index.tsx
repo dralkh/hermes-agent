@@ -299,6 +299,7 @@ export function ReviewPane() {
                       item.anchor.path === selectedFile.path
                   )
                   .map(item => item.anchor as DiffAnnotationAnchor)}
+                className="mx-0 mb-0 h-full max-h-none"
                 diff={diff}
                 onAnnotateLine={({ editorAnchor, excerpt, line, side }) =>
                   beginAnnotation(
